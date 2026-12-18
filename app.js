@@ -388,6 +388,17 @@
     });
   }
 
+  function syncHighlightSelection(selected) {
+    const picker = document.getElementById('highlightPicker');
+    picker.dataset.selected = selected || 'none';
+    picker.querySelectorAll('.hl-opt').forEach((btn) => {
+      const active = btn.dataset.hl === picker.dataset.selected;
+      btn.classList.toggle('border-stone-900', active);
+      btn.classList.toggle('ring-2', active);
+      btn.classList.toggle('ring-stone-900/20', active);
+    });
+  }
+
   function openDayModal(day) {
     activeModalDateStr = makeDateKey(state.currentYear, state.currentMonth, day);
     const data = normalizeDayData(state.daysByDate[activeModalDateStr]);
@@ -395,7 +406,7 @@
     document.getElementById('modalDateTitle').textContent = `${MONTHS_FULL[state.currentMonth]} ${day}, ${state.currentYear}`;
     document.getElementById('modalAstroBox').innerHTML = `<div class="font-bold">${escapeHtml(astro.phaseLabel)}</div><div>${escapeHtml(astro.dragon.full)}</div>`;
     document.getElementById('modalTickBtn').dataset.ticked = String(data.ticked);
-    document.getElementById('highlightPicker').dataset.selected = data.highlight || 'none';
+    syncHighlightSelection(data.highlight || 'none');
     draftNoteItems = data.noteItems.map((n) => ({ ...n }));
     renderNoteLinesEditor();
     document.getElementById('dayModal').classList.remove('hidden');
@@ -439,7 +450,7 @@
     document.getElementById('closeDayModalBtn').addEventListener('click', closeDayModal);
     document.getElementById('cancelDayBtn').addEventListener('click', closeDayModal);
     document.getElementById('modalTickBtn').addEventListener('click', (e) => { e.target.dataset.ticked = String(e.target.dataset.ticked !== 'true'); });
-    document.querySelectorAll('#highlightPicker .hl-opt').forEach((b) => b.addEventListener('click', () => { document.getElementById('highlightPicker').dataset.selected = b.dataset.hl; }));
+    document.querySelectorAll('#highlightPicker .hl-opt').forEach((b) => b.addEventListener('click', () => { syncHighlightSelection(b.dataset.hl); }));
     document.getElementById('saveDayBtn').addEventListener('click', () => {
       if (!activeModalDateStr) return;
       state.daysByDate[activeModalDateStr] = {
@@ -504,4 +515,8 @@
     bindEvents();
     renderCalendar();
   });
+
+  document.addEventListener('pointerdown', () => {
+    lockLandscapeIfPossible();
+  }, { once: true });
 })();

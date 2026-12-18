@@ -28,17 +28,22 @@ body {
   transform: scale(0.92);
 }
 
-/* Portrait phone notice */
+/* Strict landscape-only gate on mobile/WebView */
 .rotate-notice {
   display: none;
 }
-@media (max-width: 900px) and (orientation: portrait) {
+@media (max-width: 1024px) and (orientation: portrait) {
   .rotate-notice {
     display: flex;
   }
+  .planner-shell,
+  header {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
-/* Force side-by-side planner layout on phones in landscape (matches desktop screenshot) */
+/* Force side-by-side planner layout on phones in landscape */
 @media (orientation: landscape) and (max-width: 1024px) {
   .planner-shell {
     grid-template-columns: 245px minmax(0, 1fr) !important;
@@ -58,6 +63,42 @@ body {
     min-height: 82px !important;
     padding: 0.3rem !important;
     border-radius: 0.75rem !important;
+  }
+
+  /* Compact, scrollable modal & smaller highlight strip in mobile landscape */
+  #dayModal .modal-card {
+    max-width: 36rem;
+    max-height: 92dvh;
+    border-radius: 1rem;
+  }
+  #dayModal .modal-header {
+    padding: 0.6rem 1rem;
+  }
+  #dayModal .modal-body {
+    padding: 0.75rem 1rem;
+    gap: 0.6rem;
+    max-height: 58dvh;
+    overflow-y: auto;
+  }
+  #dayModal .modal-footer {
+    padding: 0.55rem 1rem;
+  }
+  #highlightScrollBox {
+    max-height: 3.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.25rem;
+  }
+  #highlightPicker {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.375rem;
+    min-width: max-content;
+  }
+  #highlightPicker .hl-opt {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
   }
 }
 
