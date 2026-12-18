@@ -4,6 +4,7 @@
   const START_YEAR = 1976;
   const END_YEAR = 2075;
   const STORAGE_KEY = 'mm_100yr_planner_v4';
+  const THEMES = ['paper', 'sage', 'slate', 'night'];
 
   const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const MONTHS_FULL = [
@@ -60,10 +61,13 @@
   let draftNoteItems = [];
   let toastTimer = null;
 
-  function lockLandscapeIfPossible() {
-    if (screen.orientation && typeof screen.orientation.lock === 'function') {
-      screen.orientation.lock('landscape').catch(() => {});
-    }
+  function applyTheme(themeName) {
+    const valid = THEMES.includes(themeName) ? themeName : 'paper';
+    state.theme = valid;
+    document.body.setAttribute('data-theme', valid);
+    document.querySelectorAll('#themeSwitcher .theme-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.themeOpt === valid);
+    });
   }
 
   function getColorMeta(id) {
@@ -120,6 +124,7 @@
     return {
       currentYear: 2026,
       currentMonth: 10,
+      theme: 'paper',
       useMmDigits: false,
       showMmMonths: true,
       showAstro: true,
@@ -159,7 +164,9 @@
   }
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
   }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -221,12 +228,12 @@
 
       const span = document.createElement('span');
       span.textContent = item.text;
-      span.className = item.done ? 'line-through text-stone-400 flex-1' : 'text-stone-800 flex-1';
+      span.className = item.done ? 'line-through opacity-50 flex-1' : 'flex-1';
 
       const del = document.createElement('button');
       del.type = 'button';
       del.textContent = 'x';
-      del.className = 'text-stone-400 hover:text-rose-600 font-bold px-1.5 cursor-pointer';
+      del.className = 'theme-muted hover:text-rose-600 font-bold px-1.5 cursor-pointer';
       del.addEventListener('click', () => {
         state.todosByMonth[mKey] = todos.filter((t) => t.id !== item.id);
         saveState();
@@ -258,8 +265,8 @@
       `${ticked} ticked · ${todos.filter((t) => t.done).length}/${todos.length} to-do`;
     document.getElementById('holidayCountBadge').textContent = String(rows.length);
     document.getElementById('monthHolidayList').innerHTML = rows.length
-      ? rows.map((r) => `<li class="p-1.5 rounded-lg bg-white border border-stone-200/70 font-mm"><strong>${MONTHS_SHORT[state.currentMonth]} ${formatNumber(r.day)}:</strong> <span class="${r.isHoliday ? 'text-coral-600 font-semibold' : 'text-stone-700'}">${escapeHtml(r.label)}</span></li>`).join('')
-      : '<li class="text-stone-400 italic">No holidays listed for this month.</li>';
+      ? rows.map((r) => `<li class="p-1.5 rounded-lg theme-card border theme-border font-mm"><strong>${MONTHS_SHORT[state.currentMonth]} ${formatNumber(r.day)}:</strong> <span class="${r.isHoliday ? 'text-coral-600 font-semibold' : ''}">${escapeHtml(r.label)}</span></li>`).join('')
+      : '<li class="theme-muted italic">No holidays listed for this month.</li>';
   }
 
   function renderCalendarGrid() {
@@ -274,7 +281,7 @@
 
     for (let i = 0; i < firstDow; i++) {
       const blank = document.createElement('div');
-      blank.className = 'min-h-[112px] rounded-2xl border border-stone-200/45 bg-stone-100/40';
+      blank.className = 'min-h-[112px] rounded-2xl border theme-border cell-blank';
       grid.appendChild(blank);
     }
 
@@ -289,7 +296,7 @@
 
       const cell = document.createElement('div');
       cell.className = `group relative min-h-[112px] rounded-2xl border p-1.5 sm:p-2 flex flex-col justify-between cursor-pointer hl-${data.highlight} ${
-        isToday ? 'border-coral-500 ring-2 ring-coral-500/25' : hasHoliday ? 'border-rose-300' : 'border-[#e8b9a2]/85'
+        isToday ? 'border-coral-500 ring-2 ring-coral-500/25' : hasHoliday ? 'border-rose-300' : 'theme-border'
       }`;
       cell.title = `${MONTHS_FULL[m]} ${day}, ${y}\n${astro.phaseLabel}\n${astro.dragon.full}`;
       cell.addEventListener('click', () => openDayModal(day));
@@ -301,7 +308,7 @@
       tickBtn.type = 'button';
       tickBtn.textContent = '✓';
       tickBtn.className = `day-tick-badge w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold border ${
-        data.ticked ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-white/80 border-stone-300 text-transparent group-hover:text-stone-400'
+        data.ticked ? 'bg-emerald-500 border-emerald-600 text-white' : 'theme-card theme-border text-transparent group-hover:opacity-60'
       }`;
       tickBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
@@ -313,7 +320,7 @@
 
       const dateNum = document.createElement('span');
       dateNum.textContent = formatNumber(day);
-      dateNum.className = `text-sm sm:text-base font-bold leading-none ${dow === 0 || dow === 6 || hasHoliday ? 'text-coral-500' : 'text-stone-700'}`;
+      dateNum.className = `text-sm sm:text-base font-bold leading-none ${dow === 0 || dow === 6 || hasHoliday ? 'text-coral-500' : ''}`;
       topRow.append(tickBtn, dateNum);
       cell.appendChild(topRow);
 
@@ -326,7 +333,7 @@
           metaRow.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[8.5px] font-bold font-mm whitespace-nowrap">${label}</span>`);
         }
         if (state.showAstro) {
-          metaRow.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200 text-[8.5px] font-mm whitespace-nowrap">နဂါး·${astro.dragon.short}</span>`);
+          metaRow.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded theme-soft border theme-border text-[8.5px] font-mm whitespace-nowrap">နဂါး·${astro.dragon.short}</span>`);
         }
         cell.appendChild(metaRow);
       }
@@ -347,6 +354,7 @@
   }
 
   function renderCalendar() {
+    applyTheme(state.theme);
     document.getElementById('monthSelect').value = String(state.currentMonth);
     document.getElementById('yearSelect').value = String(state.currentYear);
     document.getElementById('plannerMonthTitle').textContent = MONTHS_SHORT[state.currentMonth];
@@ -367,11 +375,11 @@
     box.innerHTML = '';
     draftNoteItems.forEach((item, idx) => {
       const row = document.createElement('div');
-      row.className = 'flex items-center gap-2 p-2 rounded-xl border border-stone-200 bg-stone-50/70';
+      row.className = 'flex items-center gap-2 p-2 rounded-xl border theme-border theme-soft';
       const input = document.createElement('input');
       input.type = 'text';
       input.value = item.text;
-      input.className = 'flex-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm';
+      input.className = 'flex-1 rounded-lg border theme-border theme-input px-2.5 py-1.5 text-sm';
       input.addEventListener('input', (e) => { draftNoteItems[idx].text = e.target.value; });
       const swatches = document.createElement('div');
       swatches.className = 'flex items-center gap-1';
@@ -418,6 +426,12 @@
   }
 
   function bindEvents() {
+    document.querySelectorAll('#themeSwitcher .theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.themeOpt);
+        saveState();
+      });
+    });
     document.getElementById('monthSelect').addEventListener('change', (e) => { state.currentMonth = Number(e.target.value); saveState(); renderCalendar(); });
     document.getElementById('yearSelect').addEventListener('change', (e) => { state.currentYear = Number(e.target.value); saveState(); renderCalendar(); });
     document.getElementById('prevMonthBtn').addEventListener('click', () => {
@@ -510,13 +524,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    lockLandscapeIfPossible();
+    applyTheme(state.theme);
     populateSelectors();
     bindEvents();
     renderCalendar();
   });
-
-  document.addEventListener('pointerdown', () => {
-    lockLandscapeIfPossible();
-  }, { once: true });
 })();

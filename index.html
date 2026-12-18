@@ -27,28 +27,21 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="min-h-screen py-3 px-2 sm:py-6 sm:px-5">
-  <div id="rotateNotice" class="rotate-notice hidden fixed inset-0 z-[100] bg-stone-950 text-white flex-col items-center justify-center p-6 text-center">
-    <p class="text-lg font-bold tracking-wide">Landscape Mode Required</p>
-    <p class="mt-2 text-sm text-stone-300 max-w-sm">
-      Rotate your phone sideways to use the planner grid comfortably.
-    </p>
-  </div>
-
-  <div class="max-w-7xl mx-auto space-y-3 sm:space-y-4">
-    <header class="no-print bg-white/95 backdrop-blur border border-stone-200/90 rounded-2xl shadow-sm p-3 sm:p-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+<body class="min-h-screen py-2 px-2 sm:py-5 sm:px-5" data-theme="paper">
+  <div class="max-w-7xl mx-auto space-y-2.5 sm:space-y-4">
+    <header class="no-print theme-card backdrop-blur border rounded-2xl shadow-sm p-2.5 sm:p-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-3">
           <div class="flex items-center gap-2.5">
             <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-coral-500 text-white font-bold text-sm shadow-sm">
               MM
             </span>
             <div>
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-stone-800 leading-tight">
+              <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight">
                 Myanmar 100-Year Desk Planner
               </h1>
-              <p class="text-xs text-stone-500">
-                Span <span id="spanLabel" class="font-semibold text-stone-700">1976 - 2075</span> · Holidays, Moon/Sabbath, Dragon Head &amp; To-Do
+              <p class="text-[11px] sm:text-xs theme-muted">
+                Span <span id="spanLabel" class="font-semibold">1976 - 2075</span> · Holidays, Moon/Sabbath, Dragon Head &amp; To-Do
               </p>
             </div>
           </div>
@@ -66,17 +59,17 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="prevMonthBtn" title="Previous Month" aria-label="Previous Month" class="p-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 transition cursor-pointer">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" id="prevMonthBtn" title="Previous Month" aria-label="Previous Month" class="p-2 rounded-xl border theme-border theme-soft hover:opacity-90 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
 
-          <select id="monthSelect" aria-label="Select Month" class="px-3 py-2 text-sm font-semibold rounded-xl border border-stone-200 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-coral-500/40 cursor-pointer"></select>
-          <select id="yearSelect" aria-label="Select Year (100-Year Range)" class="px-3 py-2 text-sm font-semibold rounded-xl border border-stone-200 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-coral-500/40 cursor-pointer"></select>
+          <select id="monthSelect" aria-label="Select Month" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border theme-border theme-input focus:outline-none cursor-pointer"></select>
+          <select id="yearSelect" aria-label="Select Year (100-Year Range)" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border theme-border theme-input focus:outline-none cursor-pointer"></select>
 
-          <button type="button" id="nextMonthBtn" title="Next Month" aria-label="Next Month" class="p-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 transition cursor-pointer">
+          <button type="button" id="nextMonthBtn" title="Next Month" aria-label="Next Month" class="p-2 rounded-xl border theme-border theme-soft hover:opacity-90 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
@@ -84,27 +77,33 @@
         </div>
       </div>
 
-      <div class="mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="toggleMmDigitsBtn" class="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 font-medium text-stone-700 transition cursor-pointer">
+      <div class="mt-2.5 pt-2.5 border-t theme-border flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="inline-flex items-center rounded-lg border theme-border theme-soft p-0.5 gap-0.5" id="themeSwitcher" role="group" aria-label="Theme switcher">
+            <button type="button" data-theme-opt="paper" class="theme-btn px-2 py-1 rounded-md font-semibold cursor-pointer">Paper</button>
+            <button type="button" data-theme-opt="sage" class="theme-btn px-2 py-1 rounded-md font-semibold cursor-pointer">Sage</button>
+            <button type="button" data-theme-opt="slate" class="theme-btn px-2 py-1 rounded-md font-semibold cursor-pointer">Slate</button>
+            <button type="button" data-theme-opt="night" class="theme-btn px-2 py-1 rounded-md font-semibold cursor-pointer">Night</button>
+          </div>
+          <button type="button" id="toggleMmDigitsBtn" class="px-2.5 py-1.5 rounded-lg border theme-border theme-soft font-medium transition cursor-pointer">
             မြန်မာဂဏန်း: <span id="mmDigitsStatus" class="font-bold text-coral-600">OFF</span>
           </button>
-          <button type="button" id="toggleMmMonthsBtn" class="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 font-medium text-stone-700 transition cursor-pointer">
+          <button type="button" id="toggleMmMonthsBtn" class="px-2.5 py-1.5 rounded-lg border theme-border theme-soft font-medium transition cursor-pointer">
             Myanmar Months: <span id="mmMonthsStatus" class="font-bold text-coral-600">ON</span>
           </button>
-          <button type="button" id="toggleAstroBtn" class="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 font-medium text-stone-700 transition cursor-pointer">
+          <button type="button" id="toggleAstroBtn" class="px-2.5 py-1.5 rounded-lg border theme-border theme-soft font-medium transition cursor-pointer">
             ဥပုသ် / နဂါးခေါင်း: <span id="astroStatus" class="font-bold text-coral-600">ON</span>
           </button>
-          <button type="button" id="openHolidayModalBtn" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 font-semibold text-emerald-800 transition cursor-pointer">
+          <button type="button" id="openHolidayModalBtn" class="px-2.5 py-1.5 rounded-lg border border-emerald-300/80 bg-emerald-50 hover:bg-emerald-100 font-semibold text-emerald-800 transition cursor-pointer">
             + Add Holiday / Event
           </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="exportJsonBtn" class="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 font-medium text-stone-700 transition cursor-pointer">
+          <button type="button" id="exportJsonBtn" class="px-2.5 py-1.5 rounded-lg border theme-border theme-card font-medium transition cursor-pointer">
             Export JSON
           </button>
-          <label class="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 font-medium text-stone-700 transition cursor-pointer">
+          <label class="px-2.5 py-1.5 rounded-lg border theme-border theme-card font-medium transition cursor-pointer">
             Import JSON
             <input type="file" id="importJsonInput" accept="application/json" class="hidden" />
           </label>
@@ -120,57 +119,61 @@
       <button type="button" id="closeToastBtn" class="ml-3 text-xs opacity-70 hover:opacity-100 font-bold cursor-pointer">x</button>
     </div>
 
-    <main class="planner-shell bg-paper-sheet rounded-3xl shadow-xl border border-stone-300/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-      <section class="lg:col-span-3 p-4 sm:p-5 bg-[#faf8f4] border-b lg:border-b-0 lg:border-r border-stone-300/70 flex flex-col">
-        <div class="mb-4">
+    <main class="planner-shell theme-sheet rounded-3xl shadow-xl border theme-border overflow-hidden">
+      <section class="planner-sidebar p-3 sm:p-5 border-b lg:border-b-0 lg:border-r theme-border flex flex-col">
+        <div class="mb-3">
           <div class="flex items-baseline justify-between gap-2">
-            <h2 id="plannerMonthTitle" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-coral-500 leading-none">Nov</h2>
-            <span id="plannerMmMonthHint" class="text-xs sm:text-sm font-semibold text-stone-500 font-mm text-right">တန်ဆောင်မုန်း</span>
+            <h2 id="plannerMonthTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-coral-500 leading-none">Nov</h2>
+            <span id="plannerMmMonthHint" class="text-xs sm:text-sm font-semibold theme-muted font-mm text-right">တန်ဆောင်မုန်း</span>
           </div>
           <div class="mt-2 flex items-center justify-between">
-            <span id="plannerYearTitle" class="text-2xl sm:text-3xl font-bold text-stone-800 tracking-tight">2026</span>
-            <span id="monthSummaryBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600">0 ticked · 0 to-do</span>
+            <span id="plannerYearTitle" class="text-xl sm:text-3xl font-bold tracking-tight">2026</span>
+            <span id="monthSummaryBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full theme-soft theme-muted">0 ticked · 0 to-do</span>
           </div>
         </div>
 
-        <div class="mb-3 flex items-center justify-between">
-          <span class="inline-block px-5 py-1 rounded-full border-2 border-[#e58a5c] text-[#d95b26] font-extrabold text-xs sm:text-sm tracking-wider uppercase bg-white/80">TO DO</span>
-          <span class="text-[11px] text-stone-400">localStorage</span>
+        <div class="mb-2.5 flex items-center justify-between">
+          <span class="inline-block px-4 py-1 rounded-full border-2 border-[#e58a5c] text-[#d95b26] font-extrabold text-xs sm:text-sm tracking-wider uppercase theme-card">TO DO</span>
+          <span class="text-[11px] theme-muted">localStorage</span>
         </div>
 
-        <form id="todoForm" class="no-print mb-3 flex items-center gap-1.5">
-          <input type="text" id="todoInput" placeholder="Add a task..." aria-label="New to-do item" class="flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm rounded-xl border border-stone-300/80 bg-white text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#e58a5c]/50" />
+        <form id="todoForm" class="no-print mb-2.5 flex items-center gap-1.5">
+          <input type="text" id="todoInput" placeholder="Add a task..." aria-label="New to-do item" class="flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm rounded-xl border theme-border theme-input focus:outline-none" />
           <button type="submit" class="px-3 py-2 rounded-xl bg-[#e58a5c] hover:bg-[#d57748] text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0">Add</button>
         </form>
 
-        <div class="flex-1 min-h-[220px] sm:min-h-[300px] todo-ruled-area rounded-xl px-1 py-0.5 space-y-0.5 overflow-y-auto max-h-[460px]">
+        <div class="flex-1 min-h-[160px] sm:min-h-[280px] todo-ruled-area rounded-xl px-1 py-0.5 space-y-0.5 overflow-y-auto max-h-[380px]">
           <ul id="todoList" class="divide-y divide-[#e29876]/35"></ul>
-          <p id="todoEmptyHint" class="text-xs text-stone-400 italic pt-2 px-1">No to-do items for this month yet.</p>
+          <p id="todoEmptyHint" class="text-xs theme-muted italic pt-2 px-1">No to-do items for this month yet.</p>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-stone-200/90">
+        <div class="mt-3 pt-3 border-t theme-border">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-600">Holidays, Moon &amp; Sabbath</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider theme-muted">Holidays, Moon &amp; Sabbath</h3>
             <span id="holidayCountBadge" class="text-[11px] font-semibold text-coral-600">0</span>
           </div>
-          <ul id="monthHolidayList" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></ul>
+          <ul id="monthHolidayList" class="space-y-1.5 max-h-44 overflow-y-auto text-xs"></ul>
         </div>
       </section>
 
-      <section class="lg:col-span-9 relative p-3 sm:p-5 bg-paper-sheet">
-        <div class="grid grid-cols-7 gap-1.5 sm:gap-2.5 mb-2.5 sm:mb-3 text-center">
-          <div class="py-1.5 sm:py-2 rounded-lg bg-coral-500 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">SUN</div>
-          <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">MON</div>
-          <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">TUE</div>
-          <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">WED</div>
-          <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">THU</div>
-          <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">FRI</div>
-          <div class="py-1.5 sm:py-2 rounded-lg bg-coral-500 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">SAT</div>
+      <section class="planner-grid-pane relative p-2.5 sm:p-5">
+        <div class="calendar-scroll-wrap">
+          <div class="calendar-min-width">
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-2.5 mb-2 sm:mb-3 text-center">
+              <div class="py-1.5 sm:py-2 rounded-lg bg-coral-500 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">SUN</div>
+              <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">MON</div>
+              <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">TUE</div>
+              <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">WED</div>
+              <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">THU</div>
+              <div class="py-1.5 sm:py-2 rounded-lg bg-slatepill-600 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">FRI</div>
+              <div class="py-1.5 sm:py-2 rounded-lg bg-coral-500 text-white font-bold text-[11px] sm:text-xs tracking-wider shadow-xs">SAT</div>
+            </div>
+
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+          </div>
         </div>
 
-        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
-
-        <div class="mt-4 pt-3 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-stone-600">
+        <div class="mt-3 pt-3 border-t theme-border flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs theme-muted">
           <div class="flex flex-wrap items-center gap-3">
             <span class="inline-flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-coral-500 inline-block"></span>
@@ -181,38 +184,38 @@
               လပြည့် / လကွယ် / ဥပုသ်
             </span>
             <span class="inline-flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 text-stone-700 text-[10px] font-mm">နဂါး</span>
+              <span class="px-1.5 py-0.5 rounded theme-soft border theme-border text-[10px] font-mm">နဂါး</span>
               Dragon Head
             </span>
           </div>
-          <span class="text-stone-400">localStorage Active · Landscape Locked</span>
+          <span>localStorage Active · Portrait &amp; Landscape Ready</span>
         </div>
       </section>
     </main>
   </div>
 
   <!-- Day Modal -->
-  <div id="dayModal" class="fixed inset-0 z-50 hidden bg-stone-900/45 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4">
-    <div class="modal-card bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-lg overflow-hidden flex flex-col max-h-[92dvh]">
-      <div class="modal-header px-5 py-4 bg-[#faf8f4] border-b border-stone-200 flex items-center justify-between shrink-0">
+  <div id="dayModal" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4">
+    <div class="modal-card theme-card rounded-2xl shadow-2xl border theme-border w-full max-w-lg overflow-hidden flex flex-col max-h-[92dvh]">
+      <div class="modal-header px-5 py-4 theme-soft border-b theme-border flex items-center justify-between shrink-0">
         <div>
           <p id="modalDateSubtitle" class="text-xs font-semibold uppercase tracking-wider text-coral-600"></p>
-          <h3 id="modalDateTitle" class="text-lg font-extrabold text-stone-800"></h3>
+          <h3 id="modalDateTitle" class="text-lg font-extrabold"></h3>
         </div>
-        <button type="button" id="closeDayModalBtn" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-200/70 transition cursor-pointer">x</button>
+        <button type="button" id="closeDayModalBtn" class="p-1.5 rounded-lg theme-muted hover:opacity-80 transition cursor-pointer">x</button>
       </div>
       <div class="modal-body p-5 space-y-4 overflow-y-auto flex-1">
         <div id="modalAstroBox" class="rounded-xl bg-amber-50/90 border border-amber-200/90 p-3 text-xs text-stone-800 space-y-1 font-mm"></div>
         <div id="modalHolidaysBox" class="hidden rounded-xl bg-rose-50/90 border border-rose-200/80 p-3 space-y-1"></div>
-        <div class="flex items-center justify-between rounded-xl border border-stone-200 p-3 bg-stone-50/70">
+        <div class="flex items-center justify-between rounded-xl border theme-border p-3 theme-soft">
           <div>
-            <p class="text-sm font-bold text-stone-800">Tick / Mark Day Completed</p>
-            <p class="text-xs text-stone-500">Adds a checkmark badge</p>
+            <p class="text-sm font-bold">Tick / Mark Day Completed</p>
+            <p class="text-xs theme-muted">Adds a checkmark badge</p>
           </div>
-          <button type="button" id="modalTickBtn" class="px-3.5 py-2 rounded-xl font-bold text-xs border transition cursor-pointer">Tick Day</button>
+          <button type="button" id="modalTickBtn" class="px-3.5 py-2 rounded-xl font-bold text-xs border theme-border theme-card transition cursor-pointer">Tick Day</button>
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Cell Highlight Color</label>
+          <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">Cell Highlight Color</label>
           <div id="highlightScrollBox">
             <div class="grid grid-cols-5 gap-2" id="highlightPicker">
               <button type="button" data-hl="none" class="hl-opt py-2 px-2 rounded-xl border-2 border-stone-300 bg-white text-xs font-semibold text-stone-700 cursor-pointer">None</button>
@@ -225,16 +228,16 @@
         </div>
         <div>
           <div class="flex items-center justify-between mb-2">
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600">Note Lines (White Font)</label>
+            <label class="block text-xs font-bold uppercase tracking-wider theme-muted">Note Lines (White Font)</label>
             <button type="button" id="addNoteLineBtn" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-xs font-semibold cursor-pointer">+ Add Line</button>
           </div>
           <div id="noteLinesEditor" class="space-y-2"></div>
         </div>
       </div>
-      <div class="modal-footer px-5 py-3.5 bg-stone-50 border-t border-stone-200 flex items-center justify-between gap-2 shrink-0">
+      <div class="modal-footer px-5 py-3.5 theme-soft border-t theme-border flex items-center justify-between gap-2 shrink-0">
         <button type="button" id="clearDayBtn" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 hover:bg-rose-100 transition cursor-pointer">Clear Day</button>
         <div class="flex items-center gap-2">
-          <button type="button" id="cancelDayBtn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 transition cursor-pointer">Cancel</button>
+          <button type="button" id="cancelDayBtn" class="px-4 py-2 rounded-xl text-xs font-semibold border theme-border theme-card transition cursor-pointer">Cancel</button>
           <button type="button" id="saveDayBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-coral-500 hover:bg-coral-600 text-white shadow-sm transition cursor-pointer">Save Day</button>
         </div>
       </div>
@@ -242,34 +245,34 @@
   </div>
 
   <!-- Holiday Modal -->
-  <div id="holidayModal" class="fixed inset-0 z-50 hidden bg-stone-900/45 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 bg-[#faf8f4] border-b border-stone-200 flex items-center justify-between">
+  <div id="holidayModal" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+    <div class="theme-card rounded-2xl shadow-2xl border theme-border w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 theme-soft border-b theme-border flex items-center justify-between">
         <div>
           <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Custom Planner Entries</p>
-          <h3 class="text-lg font-extrabold text-stone-800">Add Holiday or Special Event</h3>
+          <h3 class="text-lg font-extrabold">Add Holiday or Special Event</h3>
         </div>
-        <button type="button" id="closeHolidayModalBtn" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-200/70 transition cursor-pointer">x</button>
+        <button type="button" id="closeHolidayModalBtn" class="p-1.5 rounded-lg theme-muted transition cursor-pointer">x</button>
       </div>
       <form id="holidayForm" class="p-5 space-y-3.5">
         <div>
-          <label for="customHolidayDate" class="block text-xs font-bold text-stone-700 mb-1">Date</label>
-          <input type="date" id="customHolidayDate" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+          <label for="customHolidayDate" class="block text-xs font-bold mb-1">Date</label>
+          <input type="date" id="customHolidayDate" required class="w-full rounded-xl border theme-border theme-input px-3 py-2 text-sm focus:outline-none" />
         </div>
         <div>
-          <label for="customHolidayEn" class="block text-xs font-bold text-stone-700 mb-1">Label (English)</label>
-          <input type="text" id="customHolidayEn" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+          <label for="customHolidayEn" class="block text-xs font-bold mb-1">Label (English)</label>
+          <input type="text" id="customHolidayEn" required class="w-full rounded-xl border theme-border theme-input px-3 py-2 text-sm focus:outline-none" />
         </div>
         <div>
-          <label for="customHolidayMm" class="block text-xs font-bold text-stone-700 mb-1">Burmese Label (Optional)</label>
-          <input type="text" id="customHolidayMm" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+          <label for="customHolidayMm" class="block text-xs font-bold mb-1">Burmese Label (Optional)</label>
+          <input type="text" id="customHolidayMm" class="w-full rounded-xl border theme-border theme-input px-3 py-2 text-sm focus:outline-none" />
         </div>
         <div class="flex items-center gap-2 pt-1">
-          <input type="checkbox" id="customHolidayOfficial" checked class="rounded border-stone-300 text-coral-600 focus:ring-coral-500" />
-          <label for="customHolidayOfficial" class="text-xs text-stone-700 font-medium">Mark as red holiday badge</label>
+          <input type="checkbox" id="customHolidayOfficial" checked class="rounded border-stone-300 text-coral-600" />
+          <label for="customHolidayOfficial" class="text-xs font-medium">Mark as red holiday badge</label>
         </div>
-        <div class="pt-3 border-t border-stone-100 flex justify-end gap-2">
-          <button type="button" id="cancelHolidayBtn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 cursor-pointer">Cancel</button>
+        <div class="pt-3 border-t theme-border flex justify-end gap-2">
+          <button type="button" id="cancelHolidayBtn" class="px-4 py-2 rounded-xl text-xs font-semibold border theme-border theme-card cursor-pointer">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">Add Entry</button>
         </div>
       </form>
