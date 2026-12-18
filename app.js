@@ -320,13 +320,13 @@
       if (state.showAstro || isToday) {
         const metaRow = document.createElement('div');
         metaRow.className = 'mt-1 flex flex-wrap items-center gap-1';
-        if (isToday) metaRow.insertAdjacentHTML('beforeend', '<span class="px-1.5 py-0.5 rounded bg-coral-500 text-white text-[8.5px] font-bold">TODAY</span>');
+        if (isToday) metaRow.insertAdjacentHTML('beforeend', '<span class="px-1.5 py-0.5 rounded bg-coral-500 text-white text-[8px] font-bold whitespace-nowrap">TODAY</span>');
         if (state.showAstro && (astro.isFullMoon || astro.isNewMoon || astro.isSabbath)) {
           const label = astro.isFullMoon ? 'လပြည့်' : astro.isNewMoon ? 'လကွယ်' : 'ဥပုသ်';
-          metaRow.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold font-mm">${label}</span>`);
+          metaRow.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[8.5px] font-bold font-mm whitespace-nowrap">${label}</span>`);
         }
         if (state.showAstro) {
-          metaRow.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200 text-[9px] font-mm">နဂါး·${astro.dragon.short}</span>`);
+          metaRow.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200 text-[8.5px] font-mm whitespace-nowrap">နဂါး·${astro.dragon.short}</span>`);
         }
         cell.appendChild(metaRow);
       }

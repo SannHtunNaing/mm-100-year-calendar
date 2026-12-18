@@ -28,10 +28,36 @@ body {
   transform: scale(0.92);
 }
 
-/* Mobile portrait prompt fallback when browser blocks orientation lock */
+/* Portrait phone notice */
+.rotate-notice {
+  display: none;
+}
 @media (max-width: 900px) and (orientation: portrait) {
   .rotate-notice {
     display: flex;
+  }
+}
+
+/* Force side-by-side planner layout on phones in landscape (matches desktop screenshot) */
+@media (orientation: landscape) and (max-width: 1024px) {
+  .planner-shell {
+    grid-template-columns: 245px minmax(0, 1fr) !important;
+  }
+  .planner-shell > section:first-child {
+    border-bottom: 0 !important;
+    border-right: 1px solid rgba(214, 211, 209, 0.75) !important;
+    padding: 0.75rem !important;
+  }
+  .planner-shell > section:last-child {
+    padding: 0.65rem !important;
+  }
+  #calendarGrid {
+    gap: 0.35rem !important;
+  }
+  #calendarGrid > div {
+    min-height: 82px !important;
+    padding: 0.3rem !important;
+    border-radius: 0.75rem !important;
   }
 }
 
